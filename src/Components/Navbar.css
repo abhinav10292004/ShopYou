@@ -1,0 +1,38 @@
+nav{
+    display: flex;
+    height: 15vh;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 0 2rem;
+    position: fixed;
+    top: 0;
+    z-index: 9999;
+}
+
+nav .nav-links{
+    display: flex;
+    gap: 2rem;
+}
+
+
+.nav-links a{
+    color: #6a6a6a;
+    font-size: 1.1rem;
+    text-decoration: none;  
+    cursor: pointer;
+}
+
+nav .logo img{
+    height: 100px;
+    width: 100%;
+}
+
+
+nav .icons{
+    display: flex;
+    gap: 1.5rem;
+    color: #585858;
+    cursor: pointer;
+}

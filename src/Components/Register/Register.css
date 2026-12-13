@@ -1,0 +1,94 @@
+.register{
+    height: 100vh;
+    width: 100%;
+    background-color:rgb(228, 223, 223);
+    margin-top: -10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.register-container{
+    width: 50%;
+    height: 70%;
+    background-color: white;
+    margin-top: 110px;
+    box-shadow: 0 6px 8px rgba(205, 204, 204, .5);
+    border-radius: 10px;
+    display: flex;
+}
+
+.register-container .left{
+    flex: 2;
+}
+.register-container .left img{
+    height: 96%;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow:  0 4px 4px rgba(205, 204, 204, .5);
+}
+
+.register-container .right{
+    flex: 3;
+}
+
+.register .register-container .right{
+    padding: 30px 0 30px 20px;
+    margin-right: -30px;
+}
+
+.register .register-container .right h2{
+    font-weight: 600;
+    margin: 0;
+}
+
+.register .register-container .right p{
+    margin: 0;
+    position: relative;
+}
+
+.register .register-container .right .form div{
+    height: 30px;
+}
+
+
+.register .username{
+    position: relative;
+}
+
+.register .password{
+    position: relative;
+}
+
+.register .username .username-icon{
+    position: absolute;
+    top: 11px;
+    left: 15px;
+    color: gray;
+}
+
+.register .password .password-icon{
+    position: absolute;
+    top: 11px;
+    left: 15px;
+    color: gray;
+}
+
+.register .password .show-icon{
+    position: absolute;
+    top: 11px;
+    right: 15px;
+    color: gray;
+}
+
+.register .password .not-show-icon{
+    position: absolute;
+    top: 11px;
+    right: 15px;
+    color: gray;
+}
+
+.register .account{
+    position: absolute;
+    bottom: -200px;
+}
