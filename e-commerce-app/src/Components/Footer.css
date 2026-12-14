@@ -61,6 +61,7 @@ span{
     border-radius: 5px;
     margin-top: 20px;
     display: flex;
+    position: relative;
 }
 
 .form input{
@@ -84,4 +85,12 @@ span{
     display: flex;
     gap: 1.2rem;
     font-size: 20px;
+}
+
+.form .form-icon{
+    position: absolute;
+    color: #5e5e5f;
+    top: 50%;
+    transform: translateY(-40%);
+    left: 10px;
 }

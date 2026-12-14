@@ -3,14 +3,14 @@ import LoginImage from '../../assets/Login.png'
 import './Login.css'
 import { FcGoogle } from "react-icons/fc";
 import { FaArrowRight, FaEye, FaEyeSlash, FaFacebook, FaLock, FaUser } from "react-icons/fa";
-import { useNavigate } from 'react-router-dom';
+import { replace, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import {toast} from 'sonner'
 
-const Login = () => {
+const Login = ({setIsLogIn}) => {
   const navigate=useNavigate();
   const [username,setUsername]=useState('');
   const [password,setPassword]=useState('');
-  const [error,setError]=useState('');
 
    const handleLogin=async(e)=>{
       e.preventDefault();
@@ -27,11 +27,20 @@ const Login = () => {
         if(response.status==200){
           localStorage.setItem('token',response.data.token);
           localStorage.setItem('username',response.data.user.username);
+          localStorage.setItem('role',response.data.user.role);
+          localStorage.setItem('user',JSON.stringify(response.data.user));
           console.log('Login',localStorage.getItem('token'));
-          navigate('/');
+          console.log("Role",response.data.user.role);
+          navigate('/',{replace:true});
+          toast.success("Login Successfully!");
+          setIsLogIn(true);
+        }
+        else{
+          toast.error("Invalid Username or Password. Try again!")
         }
       } catch (error) {
         console.error(error.response?.data || error.message);
+        toast.error(`${error.response?.data.message || error.message}, Try Again!`);
       }
    }
 

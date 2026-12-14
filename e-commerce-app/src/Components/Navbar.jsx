@@ -5,11 +5,14 @@ import { ShoppingCart, User, Search, Heart, ArrowRight, Compass, Settings2Icon, 
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import Confirmation from './Confirmation/Confirmation';
+import SettingsSlider from './SettingsSlider/SettingsSlider';
+import { toast } from 'sonner';
 
-const Navbar = ({isLogIn}) => {
+const Navbar = ({setIsLogIn,isLogIn,isAdmin}) => {
     const navigate=useNavigate();
 
     const [showConfirmation, setShowConfirmation] = useState(false);
+    const [showSettingsSilder, setShowSettingsSilder] = useState(false);
 
     useEffect(() => {
         if (showConfirmation) {
@@ -44,8 +47,7 @@ const Navbar = ({isLogIn}) => {
         const handleLogout = async () => {
                 try {
                     const token = localStorage.getItem("token");
-        
-                    console.log('Login');
+
                     
                     const response = await axios.post(
                         "http://127.0.0.1:8000/api/logout/",
@@ -56,8 +58,11 @@ const Navbar = ({isLogIn}) => {
                             }
                         }
                     );
-        
-                    console.log("Logout successfully", response.data);
+                    if (response.message==='Logout successfully') {
+                        toast.success("Logout successfully!");
+                    }
+                    toast.success("Logout successfully!");
+                    
         
                 } catch (error) {
                     console.error("Logout API error:", error.response?.data || error.message);
@@ -65,8 +70,11 @@ const Navbar = ({isLogIn}) => {
                 } finally {
                     localStorage.removeItem("token");
                     localStorage.removeItem("username");
+                    localStorage.removeItem("role");
+                    localStorage.removeItem("user");
                     navigate("/login");
                     setShowConfirmation(false);
+                    setIsLogIn(false);
                 }
             };
         
@@ -85,13 +93,17 @@ const Navbar = ({isLogIn}) => {
                 <Search size={20} />
                 <Heart size={20} />
                 <ShoppingCart size={20}/>
-                {isLogIn?<LogOutIcon size={20} onClick={()=>setShowConfirmation(true)}/>:<a onClick={()=>navigate('/login',{replace:true})}><User size={20} /></a>}
+                {isLogIn?<SettingsIcon size={20} onClick={()=>setShowSettingsSilder(true)}/>:<a onClick={()=>navigate('/login',{replace:true})}><User size={20} /></a>}
+                {/* {isLogIn?<LogOutIcon size={20} onClick={()=>setShowConfirmation(true)}/>:<a onClick={()=>navigate('/login',{replace:true})}><User size={20} /></a>} */}
             </div>
-            {showConfirmation && (
-                <Confirmation
-                    onCancel={() => setShowConfirmation(false)}
-                    onConfirm={handleLogout}
-                />
+                {showConfirmation && (
+                    <Confirmation
+                        onCancel={() => setShowConfirmation(false)}
+                        onConfirm={handleLogout}
+                    />
+                )}
+            {showSettingsSilder && (
+                <SettingsSlider setShowSettingsSilder={setShowSettingsSilder} setShowConfirmation={setShowConfirmation} isAdmin={isAdmin}/>
             )}
         </nav>
     </div>

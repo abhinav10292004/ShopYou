@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import './HeroPage.css'
 import ShopYouLogo from '../../assets/ShopYouLogo.png'
 import categories from '../../data/categories.js'
@@ -10,9 +10,11 @@ import About3 from '../../assets/about3.png'
 
 import { ShoppingCart, User, Search, Heart, ArrowRight, Compass, BadgeCheck, Star } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios'
+import { toast } from 'sonner'
 
 
-const HeroPage = () => {
+const HeroPage = ({ isLogIn }) => {
     const navigate = useNavigate();
 
     const totalReviews = reviews.length;
@@ -21,6 +23,31 @@ const HeroPage = () => {
     ? reviews.reduce((sum, review) => sum + review.rating, 0) / totalReviews
     : 0;
 
+    const [categories,setCategories]=useState([]);
+
+    useEffect(()=>{
+        const getCategories=async()=>{  
+            try {
+                const token=localStorage.getItem('token');
+                const response=await axios.get(
+                    "http://127.0.0.1:8000/api/categories/",
+                    {
+                        headers:{
+                            Authorization:`Token ${token}`
+                        }
+                    }
+                );
+                console.log("Categories",response);
+                setCategories(response.data);
+                
+            } catch (error) {
+                console.error(error);
+                toast.error("categories feching failed")
+            }
+        };
+        getCategories();
+    },[])
+
     return (
         <div>
             <section className='hero-content' id="home">
@@ -28,7 +55,10 @@ const HeroPage = () => {
                     <h2>Find Your Style, Shop Your Way.</h2>
                     <p>Discover products you'll love at prices you'll enjoy. Start exploring and find your perfect match</p>
                     <div className="hero-buttons">
-                        <a onClick={() => navigate('/login', { replace: true })} className="btn">Get Started <ArrowRight size={20} /></a>
+                        {isLogIn?
+                            <a href='#review' className="btn">Review/Rate Us <Star size={18} /></a>
+                            :<a onClick={() => navigate('/login', { replace: true })} className="btn">Get Started <ArrowRight size={20} /></a>
+                        }
                         <a href="#dress" className="btn-explore">Explore Dresses <Compass size={20} /></a>
                     </div>
                     <div className='stats-container'>
@@ -59,7 +89,7 @@ const HeroPage = () => {
                 <div className="categories">
                     {categories.map((category) => (
                         <div className="category-card" key={category.id}>
-                            <img className='category-image' src={category.image} alt={category.name} />
+                            <img className='category-image' src="/categories/Register.png" alt={category.name} />
 
                             <h3>{category.name}</h3>
                             <p className='description'>{category.description}</p>

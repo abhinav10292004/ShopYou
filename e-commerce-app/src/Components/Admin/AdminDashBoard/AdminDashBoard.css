@@ -1,0 +1,80 @@
+.admin-dashboard{
+    display: flex;
+    height: 100vh;
+}
+.admin-dashboard .left{
+    flex: 10;
+    background-color: rgb(255, 255, 255);
+    position: relative;
+}
+
+.admin-dashboard .right{
+    flex: 40;
+    background-color: aquamarine;
+}
+
+.admin-dashboard.collapsed .left{
+    flex: 1;
+    background-color: aqua;
+}
+
+.admin-dashboard.collapsed .right{
+    flex: 47;
+    background-color: aquamarine;
+}
+
+.admin-dashboard.collapsed .menu{
+    display: none;
+}
+
+.admin-dashboard .left .collapse-btn{
+    position: absolute;
+    top: 8px;
+    right: 8px;
+}
+ 
+.admin-dashboard .left .menu img{
+    width: 180px;
+    margin: 10px;
+    margin-bottom: -15px;
+}
+.admin-dashboard .left .menu .menu-content{
+    height: 400px;
+    background-color: rgb(142, 189, 211);
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.admin-dashboard .left .menu .menu-title{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 18px;
+    color: rgb(45, 45, 45);
+    margin-bottom: 10px;
+}
+
+.admin-dashboard .left .menu .menu-item{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: grey;
+    background-color: rgb(232, 253, 253);
+    margin-bottom: 2px;
+    padding: 4px 10px;
+}
+
+.admin-dashboard .left .menu .menu-item span{
+    color: grey;
+    font-size: 14px;
+
+}
+
+.admin-dashboard .left .menu .menu-section{
+    background-color: rgb(244, 249, 249);
+    margin-bottom: 2px;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 6px;
+}

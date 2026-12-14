@@ -10,6 +10,9 @@ class CustomerProfile(models.Model):
     )
     phone=models.CharField(max_length=15,blank=True)
     profile_image=models.URLField(blank=True)
+    role=models.CharField(max_length=20,
+                          choices=[('customer','Customer'),
+                                   ('admin','Admin')],default='customer')
 
     def __str__(self):
         return self.user.username

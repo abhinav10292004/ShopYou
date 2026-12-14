@@ -7,7 +7,7 @@ from rest_framework import status
 from django.contrib.auth import authenticate
 from rest_framework.authtoken.models import Token
 
-from .models import Category
+from .models import Category, CustomerProfile
 from .serializers import CategorySerializer, UserSerializer
 
 @api_view(['POST'])
@@ -37,13 +37,15 @@ def login(request):
     )
     if user is not None:
         token,created=Token.objects.get_or_create(user=user)
+        profile,created=CustomerProfile.objects.get_or_create(user=user);
         return Response({
             "message":"Login Successfully",
             "token":token.key,
             "user":{
                 "id":user.id,
                 "username":user.username,
-                "email":user.email
+                "email":user.email,
+                'role':profile.role
             }
         },status=status.HTTP_200_OK)
     return Response({

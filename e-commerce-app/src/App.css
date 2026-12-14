@@ -6,3 +6,13 @@
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
 }
+
+[data-sonner-toast] {
+    position: relative;
+}
+
+[data-sonner-toast] [data-close-button] {
+    left: auto !important;
+    right: 0px !important;
+    top: 10px !important;
+}

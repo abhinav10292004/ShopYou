@@ -2,7 +2,7 @@ import React from 'react'
 import './Footer.css'
 
 import { ArrowRight, Heart } from 'lucide-react';
-import { FaFacebook, FaInstagram, FaTwitter, FaYoutube } from 'react-icons/fa';
+import { FaEnvelope, FaFacebook, FaInstagram, FaTwitter, FaYoutube } from 'react-icons/fa';
 
 const Footer = () => {
   return (
@@ -43,6 +43,7 @@ const Footer = () => {
                 <h4>Stay in the Loop</h4>
                 <p>Get updates on new arrivals and exclusive offers</p>
                 <div className='form'>
+                    <div className="form-icon"><FaEnvelope/></div>
                     <input type="email" placeholder='Your Email Address' />
                     <div className='button'><ArrowRight size={16}/></div>
                 </div>

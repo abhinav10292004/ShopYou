@@ -1,0 +1,181 @@
+.settings-slider{
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 30%;
+    background-color: rgb(255, 255, 255);
+}
+
+
+.settings-slider header{
+    width: 100%;
+    height: 50px;
+    background-color: rgb(8, 9, 43);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    color: rgb(249, 249, 249);
+}
+
+.settings-slider header div{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.settings-slider header div h3{
+    font-weight: 400;
+}
+
+.settings-slider .user-details img{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.settings-slider .user-details{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.settings-slider .user-details button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid rgb(11, 11, 67);
+    background-color: rgb(255, 255, 255);
+    color: rgb(13, 13, 70);
+    padding: 10px 15px;
+    margin-right: 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.settings-slider .user-details button:hover{
+    background-color: aliceblue;
+}
+
+.settings-slider .user-details-flex{
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 20px;
+}
+
+.settings-slider .user-details div p{
+    margin-top: -8px;
+    color: rgb(123, 124, 124);
+}
+
+.settings-slider .user-details div h4{
+    font-weight: 500;
+    color: rgb(38, 34, 98);
+}
+
+.settings-slider .user-details div span{
+    background-color: green;
+    padding: 2px 8px;
+    color: white;
+    font-size: 13px;
+    border-radius: 50px;
+}
+
+.settings-slider hr{
+    border: none;
+    height: .5px;
+    background-color: rgb(186, 186, 186);
+    margin: 5px 0;
+    width: 100%;
+}
+
+.settings-slider-relative{
+    position: relative;
+    height: 100%;
+}
+
+.settings-slider footer{
+    position: absolute;
+    bottom: 0;
+    height: 60px;
+    background-color: rgb(249, 249, 249);
+}
+
+.settings-slider .logout{
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: red;
+    background-color: rgb(248, 228, 228);
+    padding: 5px 20px;
+    border-radius: 10px;
+    
+}
+
+.settings-slider .logout span{
+    color: red;
+}
+
+.settings-slider footer hr{
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+}
+
+.settings-slider .settings-content{
+    margin: 20px;
+}
+
+.settings-slider .settings-content h1{
+    color: rgb(63, 63, 63);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+.settings-slider .settings-content p{
+    color: rgb(123, 123, 123);
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0;
+}
+
+
+.settings-slider .settings-content .header{
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.settings-slider .settings-content .body{
+    margin: 0 10px 10px 10px;
+}
+
+.settings-slider .settings-content .body-content{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+.settings-slider .settings-content .body-content .left{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.settings-slider .settings-content{
+    height: 600px;
+    overflow-y: auto;
+}
